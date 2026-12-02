@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre o Campanhas IA — Maestros da IA</title>
+  <meta name="description" content="Como o Campanhas IA lê o export do Gerenciador de Anúncios e decide o que pausar, o que escalar e por quê, contra as suas metas.">
+  <meta name="theme-color" content="#1b1d20">
+  <link rel="preload" href="fonts/overpass-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='9' y='1' width='14' height='30' rx='4' fill='%23111214'/%3E%3Ccircle cx='16' cy='8' r='3.6' fill='%23e8322b'/%3E%3Ccircle cx='16' cy='16' r='3.6' fill='%23ffb000'/%3E%3Ccircle cx='16' cy='24' r='3.6' fill='%232bd46a'/%3E%3C/svg%3E">
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-info" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3" fill="#0b4f9c"/><rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="#fff" stroke-width="1.3"/><circle cx="12" cy="8.2" r="1.4" fill="#fff"/><path d="M12 11v6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 1.8l10.2 10.2L12 22.2 1.8 12z" fill="#ffc72c" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 7.5v6" stroke="#111" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="16.6" r="1.25" fill="#111"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+  <main class="doc">
+    <header class="doc-top">
+      <a class="doc-back" href="index.html"><svg aria-hidden="true"><use href="#i-back"/></svg>Voltar para a ferramenta</a>
+    </header>
+
+    <section class="plate plate--green doc-hero">
+      <p class="plate-kicker">Maestros da IA · Tráfego pago</p>
+      <h1>Campanhas IA</h1>
+      <p>O que pausar, o que escalar e por quê — direto do export do seu Gerenciador de Anúncios, contra as suas metas.</p>
+    </section>
+
+    <h2>O que a ferramenta faz</h2>
+    <p>Você arrasta o arquivo exportado do <strong>Gerenciador de Anúncios do Meta</strong> (ou do <strong>Google Ads</strong>) e diz quanto aceita pagar por uma compra, um lead ou uma conversa. A ferramenta lê o arquivo aqui no seu navegador e, para cada anúncio, conjunto ou campanha, decide: <strong>Escalar</strong>, <strong>Manter</strong>, <strong>Aguardar dados</strong>, <strong>Ajustar</strong> ou <strong>Pausar</strong> — sempre com o motivo em números.</p>
+    <p>Ela não decide no olho. Separa os tipos de resultado (custo de conversa não se compara com custo de compra), faz um teste estatístico antes de mandar pausar (não mata um anúncio que gastou R$ 12) ou escalar (não escala sorte), aponta onde o funil vaza (criativo, página, checkout) e avisa quando o público cansou do criativo.</p>
+
+    <h2>Para quem é</h2>
+    <ul>
+      <li>Quem vende com tráfego pago — infoproduto, low ticket, serviço local, e-commerce — e quer saber o que fazer na conta esta semana.</li>
+      <li>Gestores de tráfego que atendem clientes e precisam de um relatório claro, toda semana, com as decisões justificadas.</li>
+      <li>Quem já testou colar os números no ChatGPT e recebeu uma análise diferente a cada vez.</li>
+    </ul>
+
+    <h2>Como usar, passo a passo</h2>
+    <ol class="steps">
+      <li><strong>Exporte o relatório.</strong> No Gerenciador de Anúncios, abra a aba Anúncios, escolha o período (7 ou 14 dias) e use <strong>Relatórios → Exportar dados da tabela</strong> em .csv ou .xlsx. A ferramenta reconhece o export em português, inglês e espanhol.</li>
+      <li><strong>Arraste o arquivo.</strong> Ela mostra o que leu: plataforma, período, nível, tipos de resultado e quais colunas faltam para uma análise melhor.</li>
+      <li><strong>Diga as suas metas.</strong> Custo por compra, por lead ou por conversa. Se preferir, informe o ticket e a margem e ela calcula o ponto de equilíbrio. Sem meta, compara com a média da própria conta.</li>
+      <li><strong>Veja as decisões.</strong> O painel mostra o que fazer hoje, anúncio por anúncio, com o semáforo, o custo contra a meta e o próximo limite ("se gastar mais R$ 45 sem compra, pause").</li>
+      <li><strong>Leve as entregas.</strong> As regras automatizadas do Meta com os valores calculados, o relatório do cliente em HTML ou PDF, a planilha das decisões e — se quiser — a leitura da semana escrita pela IA.</li>
+    </ol>
+
+    <h2>O que você recebe</h2>
+    <ul>
+      <li><strong>Lista "Faça hoje"</strong>, ordenada pelo dinheiro em jogo, para marcar conforme executa no Gerenciador.</li>
+      <li><strong>Regras automatizadas</strong> (desligar anúncio sem resultado, desligar anúncio caro, escalar vencedor 20% a cada 72 h, aviso de criativo cansado) com os valores tirados das suas metas — elas vigiam a conta 24 horas.</li>
+      <li><strong>Relatório do cliente</strong> limpo, em fundo branco, e a <strong>planilha</strong> com todas as linhas e decisões.</li>
+      <li><strong>Comparação com a rodada anterior</strong>: o que melhorou, o que piorou e o que ainda está ligado apesar de a rodada passada mandar pausar.</li>
+    </ul>
+
+    <h2>A sua chave, os seus dados (BYOK)</h2>
+    <div class="callout"><svg aria-hidden="true"><use href="#i-info"/></svg><p>A leitura do arquivo, as decisões, as regras, o relatório e a planilha <strong>não usam IA e não custam nada</strong>. A IA é opcional: ela escreve a leitura da semana, o texto para o cliente e sugere testes, usando a <strong>sua própria chave da OpenRouter</strong>, que fica salva só neste navegador e nunca passa pelos nossos servidores. A IA recebe apenas números agregados e nomes de campanhas — nunca o arquivo — e cada número que ela cita é conferido contra os dados.</p></div>
+    <div class="callout"><svg aria-hidden="true"><use href="#i-warn"/></svg><p>O arquivo exportado <strong>nunca sai do seu navegador</strong>. As rodadas e as metas ficam salvas só aqui; use "Apagar todos os meus dados deste navegador" em computador compartilhado.</p></div>
+
+    <h2>Limites honestos</h2>
+    <ul>
+      <li>A ferramenta não entra na sua conta de anúncios: você aplica as mudanças no Gerenciador (ou cria as regras automatizadas sugeridas).</li>
+      <li>A qualidade da análise depende das colunas exportadas. Sem "Indicador de resultados" os tipos se misturam; sem "Compras" e "Valor de conversão" não há ROAS; sem o detalhamento por dia não há como ver o cansaço do criativo pela tendência.</li>
+      <li>As decisões usam os resultados que a plataforma atribuiu aos anúncios. Se o seu pixel conta errado, a decisão herda o erro.</li>
+    </ul>
+
+    <h2>Onde acessar</h2>
+    <p>Ferramenta: <a href="https://campanhasia.maestrosdaia.com">https://campanhasia.maestrosdaia.com</a> — exclusiva para membros da Comunidade Maestros da IA.</p>
+
+    <footer class="doc-foot">
+      <span>Feito para a comunidade <strong>Maestros da IA</strong></span>
+      <a href="index.html">Abrir a ferramenta</a>
+      <a href="privacy-policy.html">Política de Privacidade</a>
+      <a href="data-deletion.html">Solicitar Exclusão de Dados</a>
+    </footer>
+  </main>
+</body>
+</html>

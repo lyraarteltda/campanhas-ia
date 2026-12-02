@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <script src="gate-bootstrap.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campanhas IA — Maestros da IA</title>
+  <meta name="description" content="O que pausar, o que escalar e por quê, direto do export do seu Gerenciador de Anúncios. Decisões contra as suas metas, regras automatizadas e relatório do cliente. Ferramenta exclusiva da Comunidade Maestros da IA.">
+  <meta name="theme-color" content="#1b1d20">
+  <link rel="preload" href="fonts/overpass-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/overpass-mono-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://gate.maestrosdaia.com">
+  <link rel="preload" href="https://gate.maestrosdaia.com/v1/membership-gate.js" as="script">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='9' y='1' width='14' height='30' rx='4' fill='%23111214'/%3E%3Ccircle cx='16' cy='8' r='3.6' fill='%23e8322b'/%3E%3Ccircle cx='16' cy='16' r='3.6' fill='%23ffb000'/%3E%3Ccircle cx='16' cy='24' r='3.6' fill='%232bd46a'/%3E%3C/svg%3E">
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-light" viewBox="0 0 32 32"><rect x="9" y="1" width="14" height="30" rx="4" fill="#111214"/><circle cx="16" cy="8" r="3.6" fill="#e8322b"/><circle cx="16" cy="16" r="3.6" fill="#ffb000"/><circle cx="16" cy="24" r="3.6" fill="#2bd46a"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.3 9.2a2.9 2.9 0 0 1 5.6 1c0 1.9-2.9 2.6-2.9 4.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15.5" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11.5 12.3L20 3.8M16.5 7.3l2.7 2.7M14 9.8l2 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-exit" viewBox="0 0 24 24"><path d="M9.5 20.5h-4a1.5 1.5 0 0 1-1.5-1.5V5a1.5 1.5 0 0 1 1.5-1.5h4M15.5 16.5L20 12l-4.5-4.5M20 12H9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V5M6 10.5L12 4.5l6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-upright" viewBox="0 0 24 24"><path d="M6.5 17.5l11-11M8.5 6.5h9v9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2" fill="#fff" stroke="#d71920" stroke-width="2.6"/><path d="M6.4 17.6L17.6 6.4" stroke="#d71920" stroke-width="2.6"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 1.8l10.2 10.2L12 22.2 1.8 12z" fill="#ffc72c" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 7.5v6" stroke="#111" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="16.6" r="1.25" fill="#111"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3" fill="#0b4f9c"/><rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="#fff" stroke-width="1.3"/><circle cx="12" cy="8.2" r="1.4" fill="#fff"/><path d="M12 11v6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4.5M7 9l5-5 5 5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 8.5V5a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 5v10A1.5 1.5 0 0 0 6 16.5h2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11.5M7 11l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3.5h10V9M7 17.5H4.5V10a1 1 0 0 1 1-1h13a1 1 0 0 1 1 1v7.5H17M7 14.5h10V21H7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.6 2.6M15.4 15.4L18 18M6 18l2.6-2.6M15.4 8.6L18 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 2.5h8l4.5 4.5v14.5H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13.5 2.5V7.5H18.5M9 12h6M9 15.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </svg>
+
+  <!-- MEMBERSHIP GATE -->
+  <div id="gate-screen" class="screen active">
+    <div class="gate">
+      <section class="gantry" aria-labelledby="gate-title">
+        <div class="gantry-beam" aria-hidden="true"></div>
+        <div class="plate plate--green gantry-main">
+          <p class="plate-kicker">Maestros da IA · Tráfego pago</p>
+          <h1 id="gate-title" class="gradient-text plate-title">Campanhas IA</h1>
+          <p class="subtitle plate-sub">O que pausar, o que escalar e por quê — direto do export do seu Gerenciador de Anúncios.</p>
+        </div>
+        <ol class="gantry-exits">
+          <li class="plate plate--green exit-sign"><span class="exit-tab">Saída 1</span><span class="exit-text">Arraste o export do Meta ou do Google Ads</span><svg class="exit-arrow" aria-hidden="true"><use href="#i-upright"/></svg></li>
+          <li class="plate plate--green exit-sign"><span class="exit-tab">Saída 2</span><span class="exit-text">Diga a sua meta de custo por compra, lead ou conversa</span><svg class="exit-arrow" aria-hidden="true"><use href="#i-up"/></svg></li>
+          <li class="plate plate--green exit-sign"><span class="exit-tab">Saída 3</span><span class="exit-text">Veja a decisão de cada anúncio, com o motivo em números</span><svg class="exit-arrow" aria-hidden="true"><use href="#i-up"/></svg></li>
+          <li class="plate plate--green exit-sign"><span class="exit-tab">Saída 4</span><span class="exit-text">Regras automáticas e o relatório pronto para o cliente</span><svg class="exit-arrow" aria-hidden="true"><use href="#i-right"/></svg></li>
+        </ol>
+        <div class="vms vms--gate" aria-hidden="true">
+          <p class="vms-line"><span class="vms-red">PAUSAR</span> o que queima verba</p>
+          <p class="vms-line"><span class="vms-green">ESCALAR</span> o que vende</p>
+        </div>
+      </section>
+
+      <section class="gate-panel">
+        <p class="community-badge"><svg aria-hidden="true"><use href="#i-info"/></svg>Exclusivo para membros da Comunidade Maestros da IA</p>
+        <form id="gate-form" class="gate-form" novalidate>
+          <p class="gate-checking" role="status"><span class="gate-checking-dot" aria-hidden="true"></span>Conferindo o seu acesso…</p>
+          <h2 class="gate-form-title">Entrar</h2>
+          <p class="gate-form-sub">Use o e-mail <strong>ou</strong> o WhatsApp da sua compra. Um dos dois já basta.</p>
+          <div class="form-group">
+            <label for="gate-email">Seu e-mail cadastrado</label>
+            <input type="email" id="gate-email" placeholder="seu@email.com" autocomplete="email" inputmode="email">
+          </div>
+          <div class="form-group">
+            <label for="gate-phone">Seu WhatsApp (com DDD)</label>
+            <input type="tel" id="gate-phone" placeholder="11999999999" autocomplete="tel" inputmode="tel">
+          </div>
+          <button type="submit" id="gate-submit" class="btn-primary btn-block">
+            <span class="btn-text">Verificar acesso</span>
+            <span class="btn-loading">Verificando...</span>
+          </button>
+          <p id="gate-error" class="error-message" role="alert"></p>
+        </form>
+        <p class="gate-footer">Ainda não é membro? <a href="https://comunidade.maestrosdaia.com" target="_blank" rel="noopener noreferrer">Conheça a Comunidade Maestros da IA</a></p>
+      </section>
+    </div>
+  </div>
+
+  <!-- API KEY SETUP -->
+  <div id="key-screen" class="screen">
+    <div class="key-wrap">
+      <p class="plate plate--blue plate-chip">Chave própria</p>
+      <h2>Conecte a sua chave da OpenRouter</h2>
+      <p class="subtitle">A leitura dos números, as decisões e as regras não usam IA e não custam nada. A chave serve para a IA escrever a leitura da semana, o texto para o cliente e os próximos testes — cada leitura custa poucos centavos de dólar, cobrados na sua conta da OpenRouter. A chave fica salva só neste navegador e nunca passa pelos nossos servidores.</p>
+
+      <div id="key-inputs" class="key-inputs"></div>
+
+      <div class="form-group key-model">
+        <label for="key-model-select">Modelo que escreve a leitura</label>
+        <select id="key-model-select"></select>
+      </div>
+
+      <div class="key-actions">
+        <button id="key-continue" class="btn-primary" disabled>Continuar para a ferramenta</button>
+        <button id="key-skip" class="btn-secondary">Pular por enquanto</button>
+      </div>
+
+      <details class="key-info">
+        <summary>Como consigo uma chave da OpenRouter?</summary>
+        <div class="key-info-content">
+          <p>Entre em <a href="https://openrouter.ai/keys" target="_blank" rel="noopener noreferrer">openrouter.ai/keys</a>, crie uma conta, coloque alguns dólares de crédito e clique em <strong>Create Key</strong>. Copie a chave (começa com <code>sk-or-</code>) e cole aqui.</p>
+          <p>Dica: crie uma chave só para esta ferramenta e dê a ela um limite de gasto, por exemplo US$ 2.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <!-- MAIN APPLICATION -->
+  <div id="app-screen" class="screen">
+    <header class="app-header">
+      <div class="header-left">
+        <svg class="header-mark" aria-hidden="true"><use href="#i-light"/></svg>
+        <span class="app-title">Campanhas IA</span>
+      </div>
+      <label class="round-switch">
+        <span class="mono">Rodada</span>
+        <select id="round-switch" aria-label="Rodada de análise"></select>
+      </label>
+      <div class="header-right">
+        <a href="about.html" class="btn-icon" title="Sobre esta ferramenta" aria-label="Sobre esta ferramenta"><svg aria-hidden="true"><use href="#i-help"/></svg></a>
+        <button id="manage-keys-btn" class="btn-icon" type="button" title="Chave e modelo da IA" aria-label="Chave e modelo da IA"><svg aria-hidden="true"><use href="#i-key"/></svg></button>
+        <button id="logout-btn" class="btn-icon" type="button" title="Sair" aria-label="Sair"><svg aria-hidden="true"><use href="#i-exit"/></svg></button>
+      </div>
+    </header>
+
+    <nav class="exits" aria-label="Etapas">
+      <ol>
+        <li><button type="button" class="exit-tab-btn" data-station="export"><span class="et-num">1</span><span class="et-t">Relatório</span><span class="et-s" data-status="export"></span></button></li>
+        <li><button type="button" class="exit-tab-btn" data-station="metas"><span class="et-num">2</span><span class="et-t">Metas</span><span class="et-s" data-status="metas"></span></button></li>
+        <li><button type="button" class="exit-tab-btn" data-station="decisoes"><span class="et-num">3</span><span class="et-t">Decisões</span><span class="et-s" data-status="decisoes"></span></button></li>
+        <li><button type="button" class="exit-tab-btn" data-station="entregas"><span class="et-num">4</span><span class="et-t">Entregas</span><span class="et-s" data-status="entregas"></span></button></li>
+      </ol>
+    </nav>
+
+    <main class="app-main">
+      <!-- SAÍDA 1: o export -->
+      <section class="station" id="st-export" data-station="export" aria-labelledby="h-export">
+        <h2 class="station-plate" id="h-export"><span class="sp-num">Saída 1</span>Seu relatório do gerenciador</h2>
+        <div class="export-grid">
+          <div class="panel">
+            <label class="dropzone" id="dropzone" for="file-input">
+              <svg class="dz-icon" aria-hidden="true"><use href="#i-upload"/></svg>
+              <span class="dz-title">Arraste aqui o export do Gerenciador de Anúncios</span>
+              <span class="dz-sub">.csv ou .xlsx — Meta (português, inglês ou espanhol) ou Google Ads. O arquivo é lido aqui no seu navegador e não sai dele.</span>
+              <span class="btn-secondary dz-btn">Escolher arquivo</span>
+            </label>
+            <input type="file" id="file-input" accept=".csv,.tsv,.txt,.xlsx,text/csv,text/plain,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" class="sr-only">
+            <p class="dz-or">Ainda sem arquivo? <button type="button" class="btn-link" id="btn-sample">Usar um exemplo</button> (loja fictícia, 14 dias, 11 anúncios)</p>
+            <div id="read-status" class="read-status" role="status" aria-live="polite"></div>
+          </div>
+          <aside class="panel howto">
+            <h3 class="panel-title">Como exportar do Meta</h3>
+            <ol class="howto-steps">
+              <li>No <strong>Gerenciador de Anúncios</strong>, abra a aba <strong>Anúncios</strong> (ou Conjuntos, ou Campanhas) e escolha o período — 7 ou 14 dias funcionam bem.</li>
+              <li>Em <strong>Colunas</strong>, deixe: Valor usado, Resultados, Indicador de resultados, Custo por resultado, Impressões, Alcance, Frequência, Cliques no link, Visualizações da página de destino, Finalizações de compra iniciadas, Compras, Valor de conversão das compras e Orçamento do conjunto de anúncios.</li>
+              <li>Opcional, para ver o cansaço do criativo: <strong>Detalhamento → Por tempo → Dia</strong>.</li>
+              <li><strong>Relatórios → Exportar dados da tabela</strong> → .csv ou .xlsx. Arraste o arquivo aqui.</li>
+            </ol>
+            <details class="howto-more">
+              <summary>E no Google Ads?</summary>
+              <p>Em <strong>Campanhas</strong> (ou Grupos de anúncios), escolha o período e clique em <strong>Fazer o download</strong> → .csv. Mantenha as colunas Custo, Conversões, Valor de conv., Cliques e Impr.</p>
+            </details>
+          </aside>
+        </div>
+
+        <div id="read-summary" class="read-summary" hidden>
+          <div class="panel">
+            <h3 class="panel-title">O que eu li</h3>
+            <dl class="facts" id="read-facts"></dl>
+            <div id="cols-ok" class="chips"></div>
+            <div id="cols-missing" class="missing"></div>
+            <div id="map-fix" class="map-fix" hidden>
+              <h4>Ajude a ler estas colunas</h4>
+              <p class="hint">Não reconheci uma coluna importante. Diga qual coluna do seu arquivo é cada uma:</p>
+              <div id="map-fix-rows"></div>
+              <button type="button" class="btn-secondary btn-sm" id="btn-apply-map">Ler de novo com estas colunas</button>
+            </div>
+          </div>
+          <div class="station-actions">
+            <button type="button" class="btn-primary" id="btn-to-metas">Continuar para as metas <svg aria-hidden="true"><use href="#i-right"/></svg></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SAÍDA 2: metas -->
+      <section class="station" id="st-metas" data-station="metas" aria-labelledby="h-metas" hidden>
+        <h2 class="station-plate" id="h-metas"><span class="sp-num">Saída 2</span>Suas metas</h2>
+        <p class="station-lede">A decisão de cada anúncio é tomada contra a <strong>sua</strong> meta — é isso que separa "lead caro, mas que vende" de "lead caro que só gasta". Preencha o que souber; sem meta, comparo com a média da própria conta.</p>
+        <div id="goal-cards" class="goal-cards"></div>
+        <fieldset class="panel sensitivity">
+          <legend class="panel-title">Quanta certeza antes de pausar ou escalar?</legend>
+          <div class="seg" role="radiogroup">
+            <label class="seg-opt"><input type="radio" name="sens" value="prudente"><span><strong>Prudente</strong><small>pede mais dados (95% de certeza)</small></span></label>
+            <label class="seg-opt"><input type="radio" name="sens" value="equilibrado" checked><span><strong>Equilibrado</strong><small>90% de certeza — o padrão</small></span></label>
+            <label class="seg-opt"><input type="radio" name="sens" value="agressivo"><span><strong>Agressivo</strong><small>decide mais rápido (80%)</small></span></label>
+          </div>
+        </fieldset>
+        <div class="station-actions">
+          <button type="button" class="btn-secondary" data-go="export">Voltar</button>
+          <button type="button" class="btn-primary" id="btn-analyze">Ver as decisões <svg aria-hidden="true"><use href="#i-right"/></svg></button>
+        </div>
+      </section>
+
+      <!-- SAÍDA 3: decisões -->
+      <section class="station" id="st-decisoes" data-station="decisoes" aria-labelledby="h-decisoes" hidden>
+        <h2 class="station-plate" id="h-decisoes"><span class="sp-num">Saída 3</span>Decisões</h2>
+        <div class="vms vms--board" id="vms-board" role="region" aria-label="O que fazer hoje, em destaque"></div>
+        <div class="kpis" id="kpis"></div>
+        <div class="decide-grid">
+          <aside class="panel todo-panel">
+            <div class="table-head">
+              <h3 class="panel-title">Faça hoje</h3>
+              <button type="button" class="btn-ghost btn-sm" id="btn-copy-todo"><svg aria-hidden="true"><use href="#i-copy"/></svg>Copiar</button>
+            </div>
+            <ol class="todo" id="todo"></ol>
+            <p class="hint" id="todo-empty" hidden>Nada urgente nesta rodada.</p>
+          </aside>
+          <div class="panel table-panel">
+            <div class="table-head">
+              <h3 class="panel-title">Anúncio por anúncio</h3>
+              <div class="filters" id="filters" role="group" aria-label="Filtrar por decisão"></div>
+            </div>
+            <div class="table-scroll">
+              <table class="dtable" id="dtable">
+                <thead><tr><th scope="col">Decisão</th><th scope="col">Campanha › conjunto › anúncio</th><th scope="col" class="n">Investido</th><th scope="col" class="n">Resultados</th><th scope="col" class="n">Custo</th><th scope="col">Contra a meta</th></tr></thead>
+                <tbody id="dtable-body"></tbody>
+              </table>
+            </div>
+            <ul class="dcards" id="dcards"></ul>
+          </div>
+        </div>
+        <div class="station-actions">
+          <button type="button" class="btn-secondary" data-go="metas">Ajustar metas</button>
+          <button type="button" class="btn-primary" data-go="entregas">Regras, relatório e leitura da IA <svg aria-hidden="true"><use href="#i-right"/></svg></button>
+        </div>
+      </section>
+
+      <!-- SAÍDA 4: entregas -->
+      <section class="station" id="st-entregas" data-station="entregas" aria-labelledby="h-entregas" hidden>
+        <h2 class="station-plate" id="h-entregas"><span class="sp-num">Saída 4</span>Entregas</h2>
+        <div class="deliver-grid">
+          <section class="panel ai-panel" aria-labelledby="h-ai">
+            <h3 class="panel-title" id="h-ai"><svg aria-hidden="true"><use href="#i-spark"/></svg>Leitura da semana pela IA</h3>
+            <p class="hint">A IA recebe só os números agregados e os nomes das campanhas, nunca o arquivo. Ela não muda nenhuma decisão: explica, escreve o texto para o cliente e sugere testes. Cada número que ela citar é conferido contra os dados.</p>
+            <div class="ai-controls">
+              <div class="form-group">
+                <label for="model-select">Modelo</label>
+                <select id="model-select"></select>
+              </div>
+              <button type="button" class="btn-primary" id="btn-ai"><span class="btn-text">Escrever a leitura</span><span class="btn-loading">Escrevendo…</span></button>
+            </div>
+            <p id="ai-status" class="ai-status" role="status" aria-live="polite"></p>
+            <div id="ai-out" class="ai-out" hidden>
+              <h4>Leitura</h4><ul id="ai-leitura" class="ai-list"></ul>
+              <h4>Texto para o cliente</h4><p id="ai-cliente" class="ai-client"></p>
+              <button type="button" class="btn-ghost btn-sm" id="btn-copy-client"><svg aria-hidden="true"><use href="#i-copy"/></svg>Copiar o texto do cliente</button>
+              <h4>Próximos testes</h4><ul id="ai-testes" class="ai-list ai-tests"></ul>
+            </div>
+          </section>
+
+          <section class="panel report-panel" aria-labelledby="h-report">
+            <h3 class="panel-title" id="h-report">Relatório do cliente e planilha</h3>
+            <p class="hint">Um relatório limpo, em fundo branco, com os números, as decisões e — se você gerou — a leitura da IA. Baixe o HTML para mandar ou imprima em PDF.</p>
+            <div class="form-actions">
+              <button type="button" class="btn-primary" id="btn-report"><svg aria-hidden="true"><use href="#i-down"/></svg>Baixar o relatório (.html)</button>
+              <button type="button" class="btn-secondary" id="btn-print"><svg aria-hidden="true"><use href="#i-print"/></svg>Imprimir / PDF</button>
+              <button type="button" class="btn-secondary" id="btn-csv"><svg aria-hidden="true"><use href="#i-file"/></svg>Planilha das decisões (.csv)</button>
+            </div>
+          </section>
+
+          <section class="panel history-panel" aria-labelledby="h-history">
+            <h3 class="panel-title" id="h-history">Comparação com a rodada anterior</h3>
+            <div id="compare" class="compare"></div>
+            <p class="hint">As rodadas ficam só neste navegador (até 12). Para comparar, exporte o mesmo tipo de relatório na semana seguinte.</p>
+            <div class="form-actions">
+              <button type="button" class="btn-ghost btn-sm btn-danger-text" id="btn-round-delete"><svg aria-hidden="true"><use href="#i-trash"/></svg>Excluir esta rodada</button>
+              <button type="button" class="btn-ghost btn-sm btn-danger-text" id="btn-wipe"><svg aria-hidden="true"><use href="#i-trash"/></svg>Apagar todos os meus dados deste navegador</button>
+            </div>
+          </section>
+          <section class="panel rules-panel" aria-labelledby="h-rules">
+            <div class="table-head">
+              <h3 class="panel-title" id="h-rules">Regras automatizadas do Meta</h3>
+              <button type="button" class="btn-ghost btn-sm" id="btn-copy-rules"><svg aria-hidden="true"><use href="#i-copy"/></svg>Copiar todas</button>
+            </div>
+            <p class="hint">Crie em <strong>Gerenciador de Anúncios → Regras → Criar regra</strong>. Elas vigiam a conta 24 h com os valores calculados das suas metas. Os nomes dos campos podem mudar um pouco conforme a versão do Gerenciador.</p>
+            <div id="rules" class="rules"></div>
+          </section>
+
+        </div>
+      </section>
+
+      <section class="print-report" id="print-report" aria-hidden="true"></section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Feito para a comunidade <strong>Maestros da IA</strong></p>
+      <p class="footer-links">
+        <a href="about.html">Sobre</a>
+        <a href="privacy-policy.html" target="_blank" rel="noopener noreferrer">Política de Privacidade</a>
+        <a href="data-deletion.html" target="_blank" rel="noopener noreferrer">Solicitar Exclusão de Dados</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Detalhe de uma linha -->
+  <div id="detail-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="detail-title" hidden>
+    <div class="modal-overlay" data-close="detail"></div>
+    <div class="modal-content modal-wide">
+      <div class="modal-header">
+        <h3 id="detail-title">Detalhe</h3>
+        <button class="btn-icon" type="button" data-close="detail" aria-label="Fechar"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
+      <div id="detail-body"></div>
+    </div>
+  </div>
+
+  <!-- Gerenciar a chave -->
+  <div id="key-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="key-modal-title" hidden>
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="key-modal-title">Chave da OpenRouter</h3>
+        <button id="modal-close" class="btn-icon" type="button" aria-label="Fechar"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
+      <div id="modal-key-inputs" class="key-inputs"></div>
+      <div class="form-group">
+        <label for="model-select-modal">Modelo que escreve a leitura</label>
+        <select id="model-select-modal"></select>
+      </div>
+      <div class="modal-actions">
+        <button id="modal-save" class="btn-primary" type="button">Salvar</button>
+        <button id="modal-clear" class="btn-danger" type="button">Apagar a chave deste navegador</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="config.js"></script>
+  <script src="kill-switch.js"></script>
+  <script src="rate-limiter.js"></script>
+  <script src="https://gate.maestrosdaia.com/v1/membership-gate.js"></script>
+  <script src="api-key-manager.js"></script>
+  <script src="feedback-widget.js"></script>
+  <script src="ads-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

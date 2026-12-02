@@ -1,0 +1,13 @@
+{
+  "name": "campanhas-ia",
+  "version": "1.0.0",
+  "description": "Campanhas IA — o que pausar, o que escalar e por quê, direto do export do Gerenciador de Anúncios (decisões no navegador; IA opcional via OpenRouter BYOK). Ferramenta da Comunidade Maestros da IA.",
+  "private": true,
+  "scripts": {
+    "dev": "npx serve .",
+    "test": "node tests/engine.test.cjs"
+  },
+  "keywords": ["maestros-da-ia", "community-tool", "byok", "meta-ads", "trafego-pago"],
+  "author": "APP-BUILDER-01",
+  "license": "UNLICENSED"
+}
