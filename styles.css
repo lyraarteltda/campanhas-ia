@@ -298,12 +298,12 @@ select { appearance: auto; }
 .map-row { max-width: 520px; }
 
 /* ── Saída 2 ───────────────────────────────────────────────────────────── */
-.goal-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: var(--space-lg); }
+.goal-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr)); gap: var(--space-lg); }
 .goal-title { margin-bottom: 8px; }
 .goal-sign { display: inline-block; background: var(--accent); color: #fff; font-weight: 900; font-size: 19px; padding: 8px 14px; border-radius: 6px; box-shadow: inset 0 0 0 3px var(--accent), inset 0 0 0 4.5px #fff; }
 .goal-card--top .goal-sign { background: var(--accent-2); box-shadow: inset 0 0 0 3px var(--accent-2), inset 0 0 0 4.5px #fff; }
 .goal-meta { color: var(--text-muted); font-size: 15px; margin-bottom: var(--space-md); }
-.goal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0 14px; }
+.goal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 0 14px; }
 .goal-preview { font-weight: 700; font-size: 15px; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--bg-well); border-left: 4px solid var(--border-strong); }
 .goal-preview.is-set { border-left-color: var(--lamp-green); }
 .goal-preview.is-media { border-left-color: var(--lamp-amber); }
@@ -322,7 +322,7 @@ select { appearance: auto; }
 .vms--board { padding: 16px 20px; min-height: 64px; }
 .vms--board .vms-line { font-size: clamp(17px, 2vw, 21px); }
 .vms--board .vms-line + .vms-line { border-top: 1px dashed #3a2e10; margin-top: 6px; padding-top: 6px; }
-.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 12px; }
 .kpi { background: var(--bg-card); border: 1px solid var(--border); border-top: 5px solid var(--border-strong); border-radius: var(--radius-sm); padding: 14px 16px; min-width: 0; }
 .kpi.is-good { border-top-color: var(--lamp-green); }
 .kpi.is-mid { border-top-color: var(--lamp-amber); }
@@ -382,7 +382,8 @@ select { appearance: auto; }
 .dcard-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .dcard-nums { font-size: 14px; color: var(--text); }
 .dcard-reason { font-size: 14px; color: var(--text-muted); }
-.todo { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 10px; }
+/* min(…, 100%): abaixo da largura mínima o cartão encolhe em vez de vazar do painel (a 320 px o "Faça hoje" deixava a página com 363 px). */
+.todo { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); gap: 10px; }
 .todo-item { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: start; padding: 12px; border-radius: var(--radius-sm); background: var(--bg-well); border-left: 5px solid var(--border-strong); }
 .todo--pausar { border-left-color: var(--lamp-red); }
 .todo--ajustar, .todo--criativo { border-left-color: var(--lamp-amber); }
@@ -409,7 +410,7 @@ select { appearance: auto; }
 .ai-client { background: var(--bg-well); border-left: 5px solid var(--accent); padding: 14px 16px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
 .is-unverified { color: var(--text-muted); }
 .unverified { display: inline-block; margin-left: 8px; font-size: 13px; font-weight: 800; color: #111; background: var(--warn-sign); padding: 1px 8px; border-radius: 3px; }
-.rules { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 14px; }
+.rules { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr)); gap: 14px; }
 .rule { background: var(--bg-well); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px; display: grid; gap: 10px; }
 .rule-title { display: flex; align-items: center; gap: 10px; font-size: 17px; }
 .rule-num { display: inline-grid; place-items: center; min-width: 30px; height: 30px; border-radius: 4px; background: var(--accent); color: #fff; font-size: 15px; font-weight: 700; }
@@ -443,7 +444,7 @@ select { appearance: auto; }
 .detail-budget { border-left: 4px solid var(--lamp-green); }
 .detail-budget .ico { color: var(--good); }
 .detail-next { border-left: 4px solid var(--lamp-amber); }
-.detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px 18px; margin: 6px 0 14px; }
+.detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 10px 18px; margin: 6px 0 14px; }
 .dg-item { min-width: 0; }
 .detail-grid dt { color: var(--text-dim); font-size: 14px; }
 .detail-grid dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
