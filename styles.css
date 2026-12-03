@@ -153,7 +153,12 @@ select { appearance: auto; }
 .plate-chip { display: inline-block; padding: 8px 16px; font-family: var(--font-display); font-weight: 800; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: var(--space-md); }
 
 /* ── GATE: o pórtico ───────────────────────────────────────────────────── */
-.gate { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.9fr); gap: var(--space-2xl); align-items: center; max-width: 1240px; margin: 0 auto; padding: var(--space-2xl) var(--space-lg); }
+.gate { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.9fr); grid-template-areas: "gantry panel" "how panel"; gap: 0 var(--space-2xl); align-items: center; max-width: 1240px; margin: 0 auto; padding: var(--space-2xl) var(--space-lg); }
+/* Desktop: título e placas à esquerda (duas linhas que se encontram no meio), login à direita ocupando as duas.
+   Em uma coluna (≤ 960 px) a ordem vira título → login → como funciona (ver @media). */
+.gate > .gantry { grid-area: gantry; align-self: end; }
+.gate > .gate-panel { grid-area: panel; align-self: center; }
+.gate > .gate-how { grid-area: how; align-self: start; }
 .gantry { position: relative; padding-top: 22px; }
 .gantry-beam {
   position: absolute; top: 0; left: -12px; right: -12px; height: 18px; border-radius: 3px;
@@ -519,7 +524,9 @@ select { appearance: auto; }
 
 /* ── responsivo ────────────────────────────────────────────────────────── */
 @media (max-width: 960px) {
-  .gate { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); padding: var(--space-xl) var(--space-md); }
+  .gate { grid-template-columns: minmax(0, 1fr); grid-template-areas: "gantry" "panel" "how"; gap: var(--space-xl); align-content: start; padding: var(--space-xl) var(--space-md); }
+  .gate > .gantry, .gate > .gate-panel, .gate > .gate-how { align-self: start; }
+  .gate-how .gantry-exits { margin-top: 0; }
   .export-grid, .deliver-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 760px) {
