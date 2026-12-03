@@ -211,6 +211,14 @@ select { appearance: auto; }
 .key-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: var(--space-md) 0 var(--space-lg); }
 .key-info { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 16px; }
 .key-info summary { cursor: pointer; font-weight: 700; min-height: 32px; display: flex; align-items: center; }
+/* display:flex apaga a seta nativa do <summary>: sem ela, "Como consigo uma chave…" parecia título, não algo que abre.
+   Seta de placa (chevron) que gira ao abrir — vale para todo resumo expansível da ferramenta. */
+.key-info summary, .howto-more summary { list-style: none; gap: 12px; }
+.key-info summary::-webkit-details-marker, .howto-more summary::-webkit-details-marker { display: none; }
+.key-info summary::after, .howto-more summary::after { content: ''; flex: none; width: 9px; height: 9px; margin-top: -4px; border-right: 3px solid var(--lane-yellow); border-bottom: 3px solid var(--lane-yellow); transform: rotate(45deg); transition: transform .15s ease, margin .15s ease; }
+.key-info[open] summary::after, .howto-more[open] summary::after { transform: rotate(225deg); margin-top: 4px; }
+.key-info summary:hover, .howto-more summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .key-info summary::after, .howto-more summary::after { transition: none; } }
 .key-info-content { display: grid; gap: 10px; margin-top: 10px; color: var(--text-muted); }
 
 /* ── app: cabeçalho e saídas ───────────────────────────────────────────── */
@@ -411,6 +419,7 @@ select { appearance: auto; }
 .rule-why { color: var(--text-muted); font-size: 14px; }
 .form-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: var(--space-md); }
 .compare { display: grid; gap: 10px; }
+.history-panel .compare + .hint { margin-top: var(--space-md); padding-top: var(--space-sm); border-top: 1px dashed var(--border); }
 .compare-head { font-weight: 700; }
 .compare-grid { display: grid; grid-template-columns: minmax(0, max-content) minmax(0, 1fr); gap: 4px 16px; margin: 0; font-size: 15px; }
 .compare-grid dt { color: var(--text-dim); }

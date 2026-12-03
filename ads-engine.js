@@ -207,7 +207,7 @@
     delivery_campaign: ['veiculacao da campanha', 'campaign delivery', 'entrega de la campana', 'apresentacao de campanhas', 'apresentacao da campanha', 'status da campanha', 'campaign status', 'estado de la campana'],
     delivery_adset: ['veiculacao do conjunto de anuncios', 'ad set delivery', 'entrega del conjunto de anuncios', 'apresentacao do conjunto de anuncios', 'status do grupo de anuncios', 'ad group status'],
     delivery_ad: ['veiculacao do anuncio', 'ad delivery', 'entrega del anuncio', 'apresentacao do anuncio', 'status do anuncio', 'ad status', 'veiculacao', 'delivery', 'status', 'estado'],
-    spend: ['valor usado', 'valor gasto', 'montante gasto', 'amount spent', 'importe gastado', 'importe gastado', 'custo', 'cost', 'gasto', 'investimento'],
+    spend: ['valor usado', 'valor gasto', 'montante gasto', 'amount spent', 'importe gastado', 'custo', 'cost', 'coste', 'costo', 'gasto', 'investimento'],
     impressions: ['impressoes', 'impressions', 'impresiones', 'impr.', 'impr'],
     reach: ['alcance', 'reach'],
     frequency: ['frequencia', 'frequency', 'frecuencia'],
@@ -236,7 +236,7 @@
     budget_campaign_type: ['tipo de orcamento da campanha', 'campaign budget type', 'tipo de presupuesto de la campana', 'tipo de orcamento'],
     conversions: ['conversoes', 'conversions', 'conv.', 'conversiones', 'todas as conv.'],
     conversion_value: ['valor de conv.', 'valor conv.', 'valor da conversao', 'valor das conversoes', 'conv. value', 'conversion value', 'valor de conversion', 'valor de las conv.'],
-    cost_per_conversion: ['custo/conv.', 'custo / conv.', 'custo por conversao', 'cost / conv.', 'cost/conv.', 'cost per conversion', 'costo/conv.', 'cpa'],
+    cost_per_conversion: ['custo/conv.', 'custo / conv.', 'custo por conversao', 'cost / conv.', 'cost/conv.', 'cost per conversion', 'costo/conv.', 'costo / conv.', 'coste/conv.', 'coste / conv.', 'cpa'],
     objective: ['objetivo', 'objective']
   };
 
@@ -430,6 +430,41 @@
     return 'outro';
   }
 
+  // "1 de novembro de 2026 - 30 de novembro de 2026", "Nov 1, 2026 - Nov 30, 2026", "01/11/2026 - 30/11/2026"
+  // numa linha de título (Google Ads). Só aceita duas datas válidas, em ordem. Datas só com números que
+  // valem nas duas ordens (11/01 - 11/10: dia/mês ou mês/dia?) não viram período: melhor "não informado"
+  // do que um período inventado.
+  function periodFromPreamble(rows, hr, dayFirst) {
+    const NUM = /^(\d{1,2})[/.-](\d{1,2})[/.-](\d{2,4})$/;
+    const numDate = function (p, order) {
+      const m = NUM.exec(p); if (!m) return null;
+      let y = +m[3]; if (y < 100) y += 2000;
+      const d = order === 'dmy' ? +m[1] : +m[2], mo = order === 'dmy' ? +m[2] : +m[1];
+      if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+      return y + '-' + pad2(mo) + '-' + pad2(d);
+    };
+    const inOrder = function (a, b) { return a && b && a <= b ? { start: a, end: b } : null; };
+    for (let i = 0; i < hr && i < 15; i++) {
+      const cells = rows[i] || [];
+      for (let j = 0; j < cells.length && j < 6; j++) {
+        const s = String(cells[j] == null ? '' : cells[j]).trim();
+        if (!s || s.length > 90) continue;
+        const parts = s.split(/\s+[-–—]\s+/).map(function (x) { return x.trim(); });
+        if (parts.length !== 2) continue;
+        if (NUM.test(parts[0]) && NUM.test(parts[1])) {
+          const dmy = inOrder(numDate(parts[0], 'dmy'), numDate(parts[1], 'dmy'));
+          const mdy = inOrder(numDate(parts[0], 'mdy'), numDate(parts[1], 'mdy'));
+          if (dmy && mdy && (dmy.start !== mdy.start || dmy.end !== mdy.end)) return null; // ambíguo: não adivinha
+          if (dmy || mdy) return dmy || mdy;
+          continue;
+        }
+        const p = inOrder(parseDate(parts[0], dayFirst), parseDate(parts[1], dayFirst));
+        if (p) return p;
+      }
+    }
+    return null;
+  }
+
   // ───────────────────────── leitura completa do relatório ─────────────────────────
   function readReport(rows, opts) {
     opts = opts || {};
@@ -499,6 +534,8 @@
       [r.start, r.day].forEach(function (d) { if (d && (!pStart || d < pStart)) pStart = d; });
       [r.end, r.day].forEach(function (d) { if (d && (!pEnd || d > pEnd)) pEnd = d; });
     });
+    // Sem datas nas linhas (Google Ads por campanha): o período vem na linha de título acima do cabeçalho.
+    if (!pStart && !pEnd) { const pre = periodFromPreamble(rows, hr, dayFirst); if (pre) { pStart = pre.start; pEnd = pre.end; } }
     const accountName = (records.find(function (r) { return r.account; }) || {}).account || '';
 
     return {
@@ -978,6 +1015,23 @@
   }
 
   // ───────────────────────── comparação entre rodadas ─────────────────────────
+  // Impressão digital dos números de uma análise: reconhece a reanálise do MESMO export quando o
+  // período é desconhecido (export sem datas). Não guarda nenhum nome, só contagem e somas.
+  function dataPrint(result) {
+    let spend = 0, res = 0;
+    (result.entities || []).forEach(function (e) { spend += e.spend || 0; res += e.resultsCount || 0; });
+    return [(result.entities || []).length, Math.round(spend * 100), Math.round(res * 100)].join('|');
+  }
+  // Mesma rodada = mesma conta, plataforma e nível E o mesmo período. Período desconhecido nos dois lados
+  // só conta como "mesma rodada" se os números forem idênticos; senão é outra semana e as duas ficam
+  // (antes, dois períodos desconhecidos eram "iguais" e a semana nova apagava a anterior).
+  function sameRound(a, b) {
+    if (!a || !b || a.accountKey !== b.accountKey || a.level !== b.level || a.platform !== b.platform) return false;
+    const pa = a.period || {}, pb = b.period || {};
+    if (pa.start || pb.start || pa.end || pb.end) return pa.start === pb.start && pa.end === pb.end;
+    return !!a.fp && a.fp === b.fp;
+  }
+
   function snapshot(report, result, meta) {
     meta = meta || {};
     return {
@@ -1245,7 +1299,7 @@
     resultTypeOf: resultTypeOf, readReport: readReport, missingColumns: missingColumns, aggregate: aggregate,
     poissonCdf: poissonCdf, lambdaToReject: lambdaToReject, targetFor: targetFor, typeStats: typeStats,
     findLeak: findLeak, findFatigue: findFatigue, funnelRates: funnelRates, decideEntity: decideEntity, analyze: analyze, buildPlan: buildPlan,
-    buildRules: buildRules, rulesAsText: rulesAsText, snapshot: snapshot, compareRounds: compareRounds,
+    buildRules: buildRules, rulesAsText: rulesAsText, snapshot: snapshot, compareRounds: compareRounds, dataPrint: dataPrint, sameRound: sameRound,
     toCsv: toCsv, reportHtml: reportHtml, esc: esc, crumb: crumb,
     aiPayload: aiPayload, aiMessages: aiMessages, parseJsonLoose: parseJsonLoose, balancedObject: balancedObject, normalizeAi: normalizeAi,
     extractNumbers: extractNumbers, checkAiNumbers: checkAiNumbers, dropBadSentences: dropBadSentences, languageProblems: languageProblems,

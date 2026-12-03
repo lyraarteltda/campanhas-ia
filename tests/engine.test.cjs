@@ -162,6 +162,47 @@ test('Google Ads pt-BR: pula título e total, lê milhar com ponto e decimal com
   assert.strictEqual(by['Pesquisa — marca'], 'escalar'); assert.strictEqual(by['Pesquisa — concorrentes'], 'pausar'); assert.strictEqual(by['Display — remarketing'], 'desligado');
 });
 test('arquivo que não é relatório dá erro claro', () => { const r = E.readReport([['a', 'b'], ['1', '2']], {}); assert.strictEqual(r.ok, false); assert.ok(/Não reconheci/.test(r.error)); });
+test('Google Ads: o período vem da linha de título (pt-BR, en, es); data ambígua ou invertida não vira período', async () => {
+  const t = await E.readTable('g.csv', fs.readFileSync(path.join(__dirname, 'fixtures', 'google-ads-ptbr.csv')));
+  const rep = E.readReport(t.rows, { delimiter: t.delimiter });
+  assert.deepStrictEqual(rep.period, { start: '2026-11-01', end: '2026-11-30', days: 30 });
+  const en = ['Campaign status', 'Campaign', 'Budget', 'Budget type', 'Impr.', 'Clicks', 'CTR', 'Avg. CPC', 'Cost', 'Conversions', 'Cost / conv.', 'Conv. value'];
+  const row = ['Enabled', 'Search — brand', '30.00', 'Daily', '12,450', '1,020', '8.19%', '0.42', '428.40', '38.00', '11.27', '3,420.00'];
+  const per = (line) => E.readReport([['Campaign report'], [line], en, row], { delimiter: ',' }).period;
+  assert.deepStrictEqual(per('November 1, 2026 - November 30, 2026'), { start: '2026-11-01', end: '2026-11-30', days: 30 });
+  assert.strictEqual(per('1 de nov. de 2026 - 30 de nov. de 2026').end, '2026-11-30');
+  assert.strictEqual(per('11/01/2026 - 11/30/2026').start, '2026-11-01', 'mês/dia (EUA) sem ambiguidade');
+  assert.strictEqual(per('01/11/2026 - 30/11/2026').end, '2026-11-30', 'dia/mês sem ambiguidade');
+  assert.strictEqual(per('11/01/2026 - 11/10/2026').start, null, 'ambíguo: não adivinha');
+  assert.strictEqual(per('30/11/2026 - 01/11/2026').start, null, 'fora de ordem');
+  const es = ['Estado de la campaña', 'Campaña', 'Presupuesto', 'Impr.', 'Clics', 'Coste', 'Conversiones', 'Coste/conv.', 'Valor de conv.'];
+  const rs = E.readReport([['Informe de campañas'], ['1 de noviembre de 2026 - 30 de noviembre de 2026'], es, ['Habilitada', 'Búsqueda — marca', '30,00', '12.450', '1.020', '428,40', '38,00', '11,27', '3.420,00']], { delimiter: ',' });
+  assert.strictEqual(rs.records[0].spend, 428.4, '"Coste" (es) é o gasto'); assert.strictEqual(rs.period.start, '2026-11-01');
+});
+test('rodadas: semana nova nunca apaga a anterior (período desconhecido só é "a mesma" com os mesmos números)', () => {
+  const base = { accountKey: 'relatorio-de-campanhas', level: 'campaign', platform: 'google' };
+  const unk = { start: null, end: null, days: null };
+  const w1 = Object.assign({}, base, { period: unk, fp: '3|121330|4300' });
+  const w2 = Object.assign({}, base, { period: unk, fp: '3|126770|4500' });
+  const w1again = Object.assign({}, base, { period: unk, fp: '3|121330|4300' });
+  // mutante = a regra antiga (02/12): dois períodos desconhecidos eram "o mesmo período" → a semana 2 apagava a 1
+  const oldRule = (r, n) => r.accountKey === n.accountKey && r.period && n.period && r.period.start === n.period.start && r.period.end === n.period.end && r.level === n.level && r.platform === n.platform;
+  assert.strictEqual(oldRule(w1, w2), true, 'o mutante precisa reproduzir o defeito');
+  assert.strictEqual(E.sameRound(w1, w2), false, 'outra semana sem datas não pode substituir');
+  assert.strictEqual(E.sameRound(w1, w1again), true, 'o mesmo arquivo reanalisado substitui');
+  assert.strictEqual(E.sameRound(Object.assign({}, w1, { fp: undefined }), w1again), false, 'rodada antiga sem impressão digital não é apagada');
+  const nov = { start: '2026-11-01', end: '2026-11-30' }, dez = { start: '2026-12-01', end: '2026-12-14' };
+  assert.strictEqual(E.sameRound(Object.assign({}, base, { period: nov }), Object.assign({}, base, { period: nov })), true);
+  assert.strictEqual(E.sameRound(Object.assign({}, base, { period: nov }), Object.assign({}, base, { period: dez })), false);
+  assert.strictEqual(E.sameRound(Object.assign({}, base, { period: nov }), Object.assign({}, base, { period: unk, fp: 'x' })), false);
+  assert.strictEqual(E.sameRound(Object.assign({}, base, { period: nov }), Object.assign({}, base, { accountKey: 'outra', period: nov })), false);
+});
+test('impressão digital dos números: muda com o arquivo, não com a ordem das linhas', async () => {
+  const rep = await sampleReport(); const res = E.analyze(rep, GOALS, {});
+  const a = E.dataPrint(res); const b = E.dataPrint({ entities: res.entities.slice().reverse() });
+  assert.strictEqual(a, b); assert.ok(/^11\|252679\|/.test(a), a);
+  assert.notStrictEqual(a, E.dataPrint({ entities: res.entities.slice(1) }));
+});
 
 test('regras: valores das metas e CBO por tipo', async () => {
   const rep = await sampleReport(); const res = E.analyze(rep, GOALS, {});

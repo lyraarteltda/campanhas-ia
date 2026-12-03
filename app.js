@@ -36,7 +36,8 @@
   function pct(x, d) { return E.fmtPct(x, d); }
   function typeInfo(t) { return E.TYPE_INFO[t] || E.TYPE_INFO.outro; }
   function periodText(p) { return p && p.start ? E.fmtDateBr(p.start) + (p.end && p.end !== p.start ? ' a ' + E.fmtDateBr(p.end) : '') : 'período não informado'; }
-  function accountKey(rep, fileName) { return slug(rep && rep.account ? rep.account : String(fileName || '').replace(/\.(csv|tsv|txt|xlsx)$/i, '').replace(/[-_ ]?\d{1,2}[-_ ]de[-_ ].*$/i, '').replace(/[-_](campanhas|conjuntos|anuncios|anúncios|ads).*/i, '')); }
+  // " (1)", " (2)": o navegador renomeia o mesmo export baixado de novo — continua sendo a mesma conta.
+  function accountKey(rep, fileName) { return slug(rep && rep.account ? rep.account : String(fileName || '').replace(/\.(csv|tsv|txt|xlsx)$/i, '').replace(/\s*\(\d+\)$/, '').replace(/[-_ ]?\d{1,2}[-_ ]de[-_ ].*$/i, '').replace(/[-_](campanhas|conjuntos|anuncios|anúncios|ads).*/i, '')); }
 
   // ── rodadas ──────────────────────────────────────────────────────────────
   function curRound() { return st.rounds.filter(function (r) { return r.id === st.roundId; })[0] || null; }
@@ -87,7 +88,8 @@
           days: (e.days || []).slice(-31).map(function (d) { return [d.day, Math.round(d.spend * 100) / 100, d.impressions, d.linkClicks || 0, d.results || 0]; }),
           decision: e.decision };
       }),
-      snapshot: E.snapshot(rep, result, {}), ai: null, done: {}
+      snapshot: E.snapshot(rep, result, {}), ai: null, done: {},
+      fp: E.dataPrint(result)
     };
     return round;
   }
@@ -235,12 +237,12 @@
       };
       field('cpa', 'Meta de ' + info.costLabel + ' (' + (st.report.currency || 'BRL') + ')' + (info.bottom ? '' : ' — opcional'), 'ex.: ' + (s.cost != null ? num(Math.max(0.01, s.cost), 2) : '10,00'), g.cpa);
       if (t === 'compra') {
-        field('ticket', 'Ticket médio', 'ex.: 97,00', g.ticket);
+        field('ticket', 'Ticket médio (' + (st.report.currency || 'BRL') + ')', 'ex.: 97,00', g.ticket);
         field('margem', 'Margem por venda (%)', 'ex.: 70', g.margem);
         field('roas', 'ROAS-alvo (opcional)', 'ex.: 2,5', g.roas);
       }
       if (t === 'lead') {
-        field('ticket', 'Ticket da venda', 'ex.: 497,00', g.ticket);
+        field('ticket', 'Ticket da venda (' + (st.report.currency || 'BRL') + ')', 'ex.: 497,00', g.ticket);
         field('margem', 'Margem por venda (%)', 'ex.: 60', g.margem);
         field('conversao', 'Leads que viram venda (%)', 'ex.: 5', g.conversao);
       }
@@ -280,8 +282,8 @@
     var result = E.analyze(st.report, goals, { sensitivity: sens });
     var rules = E.buildRules(result, st.report);
     var round = makeRound(result, rules, goals);
-    // mesma conta + mesmo período reanalisado: substitui a rodada anterior
-    st.rounds = st.rounds.filter(function (r) { return !(r.accountKey === round.accountKey && r.period && round.period && r.period.start === round.period.start && r.period.end === round.period.end && r.level === round.level && r.platform === round.platform); });
+    // mesma conta + mesmo período reanalisado: substitui a rodada anterior (nunca apaga outra semana)
+    st.rounds = st.rounds.filter(function (r) { return !E.sameRound(r, round); });
     st.rounds.unshift(round);
     while (st.rounds.length > MAX_ROUNDS) st.rounds.pop();
     st.roundId = round.id; st.filter = 'todos';
