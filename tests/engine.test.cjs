@@ -197,6 +197,23 @@ test('rodadas: semana nova nunca apaga a anterior (período desconhecido só é 
   assert.strictEqual(E.sameRound(Object.assign({}, base, { period: nov }), Object.assign({}, base, { period: unk, fp: 'x' })), false);
   assert.strictEqual(E.sameRound(Object.assign({}, base, { period: nov }), Object.assign({}, base, { accountKey: 'outra', period: nov })), false);
 });
+test('rodada anterior: escolhida pelas datas dos dados, nunca pela hora da análise', () => {
+  const b = { accountKey: 'g', platform: 'google', level: 'campaign' };
+  const nov = Object.assign({}, b, { id: 'n', period: { start: '2026-11-01', end: '2026-11-30' }, savedAt: '2026-12-03T07:10:00Z' });
+  const semData = Object.assign({}, b, { id: 'u', period: { start: null, end: null }, savedAt: '2026-12-03T07:05:00Z' });
+  const dez = Object.assign({}, b, { id: 'd', period: { start: '2026-12-01', end: '2026-12-14' }, savedAt: '2026-12-03T07:12:00Z' });
+  const outra = Object.assign({}, b, { id: 'o', accountKey: 'x', period: { start: '2026-11-01', end: '2026-11-30' }, savedAt: '2026-12-01T00:00:00Z' });
+  const all = [dez, nov, semData, outra];
+  // mutante = a escolha antiga (ordenava misturando savedAt "2026-12-03T…" com period.end "2026-11-30")
+  const old = (rounds, r) => { const older = rounds.filter(x => x.id !== r.id && x.accountKey === r.accountKey && x.platform === r.platform && x.level === r.level && (x.period && r.period && x.period.end && r.period.end ? x.period.end < r.period.end : x.savedAt < r.savedAt)); older.sort((a, c) => (c.period && c.period.end || c.savedAt) < (a.period && a.period.end || a.savedAt) ? -1 : 1); return older[0] || null; };
+  assert.strictEqual(old(all, dez).id, 'u', 'o mutante precisa reproduzir o defeito');
+  assert.strictEqual(E.pickPrevious(all, dez).id, 'n', 'dezembro compara com novembro');
+  assert.strictEqual(E.pickPrevious(all, nov).id, 'u', 'sem rodada datada anterior: a última sem data salva antes');
+  assert.strictEqual(E.pickPrevious(all, semData), null, 'nada salvo antes dela');
+  const later = Object.assign({}, b, { id: 'l', period: { start: null, end: null }, savedAt: '2026-12-03T07:20:00Z' });
+  assert.strictEqual(E.pickPrevious(all.concat([later]), later).id, 'd', 'sem período: a última salva antes');
+  assert.strictEqual(E.pickPrevious([nov], nov), null);
+});
 test('impressão digital dos números: muda com o arquivo, não com a ordem das linhas', async () => {
   const rep = await sampleReport(); const res = E.analyze(rep, GOALS, {});
   const a = E.dataPrint(res); const b = E.dataPrint({ entities: res.entities.slice().reverse() });

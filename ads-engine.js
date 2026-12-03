@@ -1032,6 +1032,23 @@
     return !!a.fp && a.fp === b.fp;
   }
 
+  // Rodada anterior da MESMA conta/plataforma/nível. Com período conhecido, a anterior é a de fim de
+  // período mais recente ANTES do fim desta (datas dos dados, nunca a hora em que a análise foi feita:
+  // misturar savedAt "2026-12-03T…" com period.end "2026-11-30" escolhia a rodada errada). Sem rodada
+  // datada anterior — ou sem período nesta — vale a última salva antes desta, entre as que não têm data
+  // para comparar.
+  function pickPrevious(rounds, r) {
+    if (!r) return null;
+    const same = (rounds || []).filter(function (x) { return x && x.id !== r.id && x.accountKey === r.accountKey && x.platform === r.platform && x.level === r.level; });
+    const rEnd = r.period && r.period.end;
+    if (rEnd) {
+      const dated = same.filter(function (x) { return x.period && x.period.end && x.period.end < rEnd; });
+      if (dated.length) return dated.sort(function (a, b) { return a.period.end < b.period.end ? 1 : a.period.end > b.period.end ? -1 : (a.savedAt < b.savedAt ? 1 : -1); })[0];
+    }
+    const earlier = same.filter(function (x) { return x.savedAt < r.savedAt && (!rEnd || !(x.period && x.period.end)); });
+    return earlier.sort(function (a, b) { return a.savedAt < b.savedAt ? 1 : -1; })[0] || null;
+  }
+
   function snapshot(report, result, meta) {
     meta = meta || {};
     return {
@@ -1299,7 +1316,7 @@
     resultTypeOf: resultTypeOf, readReport: readReport, missingColumns: missingColumns, aggregate: aggregate,
     poissonCdf: poissonCdf, lambdaToReject: lambdaToReject, targetFor: targetFor, typeStats: typeStats,
     findLeak: findLeak, findFatigue: findFatigue, funnelRates: funnelRates, decideEntity: decideEntity, analyze: analyze, buildPlan: buildPlan,
-    buildRules: buildRules, rulesAsText: rulesAsText, snapshot: snapshot, compareRounds: compareRounds, dataPrint: dataPrint, sameRound: sameRound,
+    buildRules: buildRules, rulesAsText: rulesAsText, snapshot: snapshot, compareRounds: compareRounds, dataPrint: dataPrint, sameRound: sameRound, pickPrevious: pickPrevious,
     toCsv: toCsv, reportHtml: reportHtml, esc: esc, crumb: crumb,
     aiPayload: aiPayload, aiMessages: aiMessages, parseJsonLoose: parseJsonLoose, balancedObject: balancedObject, normalizeAi: normalizeAi,
     extractNumbers: extractNumbers, checkAiNumbers: checkAiNumbers, dropBadSentences: dropBadSentences, languageProblems: languageProblems,

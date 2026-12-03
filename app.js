@@ -55,12 +55,7 @@
     if (!ok) toast('Este navegador não deixou guardar a rodada (sem espaço). Baixe a planilha para não perder.', true);
     var p = load(SLOT.prefs, {}); p.roundId = st.roundId; save(SLOT.prefs, p);
   }
-  function previousRound(r) {
-    if (!r) return null;
-    var older = st.rounds.filter(function (x) { return x.id !== r.id && x.accountKey === r.accountKey && x.platform === r.platform && x.level === r.level && (x.period && r.period && x.period.end && r.period.end ? x.period.end < r.period.end : x.savedAt < r.savedAt); });
-    older.sort(function (a, b) { return (b.period && b.period.end || b.savedAt) < (a.period && a.period.end || a.savedAt) ? -1 : 1; });
-    return older[0] || null;
-  }
+  function previousRound(r) { return E.pickPrevious(st.rounds, r); }
   function roundLabel(r) { return (r.account || r.fileName || 'Conta') + ' · ' + periodText(r.period); }
   function renderRoundSwitch() {
     var sel = $('round-switch'); clear(sel);
